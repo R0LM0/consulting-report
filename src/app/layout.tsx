@@ -13,9 +13,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://report.r0lm0.dev"),
   title: "r0lm0.dev · Reportes",
   description:
     "Registro de actividades y generación de informes mensuales y recibos.",
+  // Raster fallbacks next to app/icon.svg: Google wants a crawlable icon whose
+  // side is a multiple of 48px, and iOS wants an apple-touch-icon.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({
